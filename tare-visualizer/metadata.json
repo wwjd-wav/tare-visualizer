@@ -1,0 +1,8 @@
+{
+  "name": "Tare Visualizer",
+  "description": "An audio-reactive visualizer system with multiple layers for images and particles, inspired by the texture and color of Guatemalan textiles. Control filters, effects, and blend modes in real-time, all driven by live audio input.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "prompt": ""
+}

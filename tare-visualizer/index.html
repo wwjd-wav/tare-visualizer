@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tare Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Manrope:wght@400;700;900&family=Playfair+Display:wght@700&family=Roboto+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #F7F7F7;
+        --panel-bg-color: #FFFFFF;
+        --text-color: #000000;
+        --border-color: #000000;
+        --border-light-color: #0000001A;
+        --font-sans: 'Manrope', sans-serif;
+        --font-mono: 'Roboto Mono', monospace;
+      }
+      body {
+        background-color: var(--bg-color);
+        font-family: var(--font-sans);
+        color: var(--text-color);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Brutalist Range Input */
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: var(--border-light-color);
+        outline: none;
+        opacity: 0.9;
+        -webkit-transition: .2s;
+        transition: opacity .2s;
+        cursor: pointer;
+        padding: 0;
+        width: 100%;
+        height: 2px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        background: var(--text-color);
+        border: 2px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        background: var(--text-color);
+        border: 2px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      /* Styles for sliders in active HTML slot */
+      .active-html-slot input[type="range"] {
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .active-html-slot input[type="range"]::-webkit-slider-thumb {
+        background: white;
+        border: 2px solid black;
+      }
+      .active-html-slot input[type="range"]::-moz-range-thumb {
+        background: white;
+        border: 2px solid black;
+      }
+      
+      /* Stacked range inputs for frequency splitter */
+      .range-stacked {
+        position: relative;
+        height: 12px;
+      }
+      .range-stacked input[type="range"] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        background: transparent;
+      }
+      .range-stacked input[type="range"]::-webkit-slider-thumb {
+        pointer-events: auto;
+      }
+      .range-stacked input[type="range"]::-moz-range-thumb {
+        pointer-events: auto;
+      }
+
+
+      /* Start Screen Grid Animation */
+      .pitched-grid-container {
+        perspective: 800px;
+        overflow: hidden;
+      }
+      .start-screen-grid {
+        width: 100%; height: 100%;
+        background-image:
+          linear-gradient(to right, rgba(0,0,0,0.1) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0,0,0,0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: move-grid 120s linear infinite;
+      }
+      .start-screen-grid.pitched {
+        transform: rotateX(20deg) translateY(-20%);
+        mask-image: linear-gradient(to top, black 60%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to top, black 60%, transparent 100%);
+      }
+      @keyframes move-grid {
+        0% { background-position: 0 0; }
+        100% { background-position: -2000px -2000px; }
+      }
+      
+      .blurry-button {
+        transition: filter 0.2s ease-out;
+      }
+      
+      /* Degraded Photocopy Effect */
+      .degraded-element {
+        box-shadow: 2px 2px 0px 0px var(--border-color);
+        border: 1px solid var(--border-color);
+        transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+      }
+      .degraded-element:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0px 0px var(--border-color);
+      }
+      .degraded-element:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0px 0px var(--border-color);
+      }
+      
+      /* Distressed Text */
+      .degraded-heading {
+        text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react": "https://esm.sh/react@^19.1.0",
+    "@dnd-kit/core": "https://esm.sh/@dnd-kit/core@^6.3.1",
+    "@dnd-kit/sortable": "https://esm.sh/@dnd-kit/sortable@^10.0.0",
+    "@dnd-kit/utilities": "https://esm.sh/@dnd-kit/utilities@^3.2.2",
+    "@google/genai": "https://esm.sh/@google/genai@^0.14.0",
+    "https://esm.sh/immer@10.0.3": "https://esm.sh/immer@10.0.3",
+    "colornames": "https://esm.sh/colornames@^1.1.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
